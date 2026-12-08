@@ -4,10 +4,7 @@ import { useSelector } from 'react-redux'
 
 // Import all view components
 import Account from '@/views/account'
-import Executions from '@/views/agentexecutions'
-import Agentflows from '@/views/agentflows'
 import APIKey from '@/views/apikey'
-import Assistants from '@/views/assistants'
 import Login from '@/views/auth/login'
 import LoginActivityPage from '@/views/auth/loginActivity'
 import SSOConfig from '@/views/auth/ssoConfig'
@@ -21,7 +18,6 @@ import Evaluators from '@/views/evaluators'
 import Marketplaces from '@/views/marketplaces'
 import RolesPage from '@/views/roles'
 import Logs from '@/views/serverlogs'
-import Tools from '@/views/tools'
 import UsersPage from '@/views/users'
 import Variables from '@/views/variables'
 import Workspaces from '@/views/workspace'
@@ -39,11 +35,7 @@ export const DefaultRedirect = () => {
     // Define the order of routes to check (based on the menu order in dashboard.js)
     const routesToCheck = [
         { component: Chatflows, permission: 'chatflows:view' },
-        { component: Agentflows, permission: 'agentflows:view' },
-        { component: Executions, permission: 'executions:view' },
-        { component: Assistants, permission: 'assistants:view' },
         { component: Marketplaces, permission: 'templates:marketplace,templates:custom' },
-        { component: Tools, permission: 'tools:view' },
         { component: Credentials, permission: 'credentials:view' },
         { component: Variables, permission: 'variables:view' },
         { component: APIKey, permission: 'apikeys:view' },

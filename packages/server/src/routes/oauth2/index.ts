@@ -64,6 +64,7 @@ import { Credential } from '../../database/entities/Credential'
 import { WorkspaceShared } from '../../enterprise/database/entities/EnterpriseEntities'
 import { getActiveWorkspaceIdForRequest } from '../../enterprise/utils/tenantRequestGuards'
 import { InternalFlowiseError } from '../../errors/internalFlowiseError'
+import credentialsService from '../../services/credentials'
 import { decryptCredentialData, encryptCredentialData } from '../../utils'
 import { getRunningExpressApp } from '../../utils/getRunningExpressApp'
 import { extractOAuth2TokenFields, validateOAuth2Url } from '../../utils/oauth2Security'
@@ -350,6 +351,8 @@ router.get('/callback', async (req: Request, res: Response) => {
 router.post('/refresh/:credentialId', async (req: Request, res: Response, next: NextFunction) => {
     try {
         const { credentialId } = req.params
+        const workspaceId = getActiveWorkspaceIdForRequest(req)
+        await credentialsService.assertCredentialInWorkspace(credentialId, workspaceId)
 
         const appServer = getRunningExpressApp()
         const credentialRepository = appServer.AppDataSource.getRepository(Credential)
@@ -359,10 +362,7 @@ router.post('/refresh/:credentialId', async (req: Request, res: Response, next: 
         })
 
         if (!credential) {
-            return res.status(404).json({
-                success: false,
-                message: 'Credential not found'
-            })
+            return next(new InternalFlowiseError(StatusCodes.NOT_FOUND, 'Credential not found'))
         }
 
         const decryptedData = await decryptCredentialData(credential.encryptedData)
@@ -455,6 +455,10 @@ router.post('/refresh/:credentialId', async (req: Request, res: Response, next: 
             }
         })
     } catch (error) {
+        if (error instanceof InternalFlowiseError) {
+            return next(error)
+        }
+
         if (axios.isAxiosError(error)) {
             const axiosError = error
             return res.status(400).json({

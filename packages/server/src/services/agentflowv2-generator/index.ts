@@ -102,6 +102,7 @@ const getAllToolNodes = async () => {
 const getAllAgentflowv2Marketplaces = async () => {
     const templates: AgentFlowV2Template[] = []
     let marketplaceDir = path.join(__dirname, '..', '..', '..', 'marketplaces', 'agentflowsv2')
+    if (!fs.existsSync(marketplaceDir)) return ''
     let jsonsInDir = fs.readdirSync(marketplaceDir).filter((file) => path.extname(file) === '.json')
     jsonsInDir.forEach((file) => {
         try {

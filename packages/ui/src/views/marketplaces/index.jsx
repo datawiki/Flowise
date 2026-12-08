@@ -61,7 +61,7 @@ import { gridSpacing } from '@/store/constant'
 import { useError } from '@/store/context/ErrorContext'
 
 const badges = ['POPULAR', 'NEW']
-const types = ['Chatflow', 'AgentflowV2', 'Tool']
+const types = ['Chatflow']
 const framework = ['Langchain', 'LlamaIndex']
 const MenuProps = {
     PaperProps: {
@@ -342,11 +342,7 @@ const Marketplace = () => {
     }
 
     const goToCanvas = (selectedChatflow) => {
-        if (selectedChatflow.type === 'AgentflowV2') {
-            navigate(`/v2/marketplace/${selectedChatflow.id}`, { state: selectedChatflow })
-        } else {
-            navigate(`/marketplace/${selectedChatflow.id}`, { state: selectedChatflow })
-        }
+        navigate(`/marketplace/${selectedChatflow.id}`, { state: selectedChatflow })
     }
 
     useEffect(() => {

@@ -1,7 +1,5 @@
 import express from 'express'
-import agentflowv2GeneratorRouter from './agentflowv2-generator'
 import apikeyRouter from './apikey'
-import assistantsRouter from './assistants'
 import attachmentsRouter from './attachments'
 import chatMessageRouter from './chat-messages'
 import chatflowsRouter from './chatflows'
@@ -10,12 +8,10 @@ import chatflowsUploadsRouter from './chatflows-uploads'
 import componentsCredentialsRouter from './components-credentials'
 import componentsCredentialsIconRouter from './components-credentials-icon'
 import credentialsRouter from './credentials'
-import customMcpServersRouter from './custom-mcp-servers'
 import datasetRouter from './dataset'
 import documentStoreRouter from './documentstore'
 import evaluationsRouter from './evaluations'
 import evaluatorsRouter from './evaluator'
-import executionsRouter from './executions'
 import exportImportRouter from './export-import'
 import feedbackRouter from './feedback'
 import fetchLinksRouter from './fetch-links'
@@ -27,30 +23,21 @@ import leadsRouter from './leads'
 import loadPromptRouter from './load-prompts'
 import logsRouter from './log'
 import marketplacesRouter from './marketplaces'
-import mcpEndpointRouter from './mcp-endpoint'
-import mcpServerRouter from './mcp-server'
 import nodeConfigRouter from './node-configs'
-import nodeCustomFunctionRouter from './node-custom-functions'
 import nodeIconRouter from './node-icons'
 import nodeLoadMethodRouter from './node-load-methods'
 import nodesRouter from './nodes'
 import nvidiaNimRouter from './nvidia-nim'
 import oauth2Router from './oauth2'
-import openaiAssistantsRouter from './openai-assistants'
-import openaiAssistantsFileRouter from './openai-assistants-files'
-import openaiAssistantsVectorStoreRouter from './openai-assistants-vector-store'
-import openaiRealtimeRouter from './openai-realtime'
 import pingRouter from './ping'
 import predictionRouter from './predictions'
 import pricingRouter from './pricing'
 import promptListsRouter from './prompts-lists'
 import publicChatbotRouter from './public-chatbots'
 import publicChatflowsRouter from './public-chatflows'
-import publicExecutionsRouter from './public-executions'
 import settingsRouter from './settings'
 import statsRouter from './stats'
 import textToSpeechRouter from './text-to-speech'
-import toolsRouter from './tools'
 import upsertHistoryRouter from './upsert-history'
 import validationRouter from './validation'
 import variablesRouter from './variables'
@@ -76,7 +63,6 @@ const router = express.Router()
 
 router.use('/ping', pingRouter)
 router.use('/apikey', apikeyRouter)
-router.use('/assistants', assistantsRouter)
 router.use('/attachments', attachmentsRouter)
 router.use('/chatflows', chatflowsRouter)
 router.use('/chatflows-streaming', chatflowsStreamingRouter)
@@ -100,22 +86,15 @@ router.use('/leads', leadsRouter)
 router.use('/load-prompt', loadPromptRouter)
 router.use('/marketplaces', marketplacesRouter)
 router.use('/node-config', nodeConfigRouter)
-router.use('/node-custom-function', nodeCustomFunctionRouter)
 router.use('/node-icon', nodeIconRouter)
 router.use('/node-load-method', nodeLoadMethodRouter)
 router.use('/nodes', nodesRouter)
 router.use('/oauth2-credential', oauth2Router)
-router.use('/openai-assistants', openaiAssistantsRouter)
-router.use('/openai-assistants-file', openaiAssistantsFileRouter)
-router.use('/openai-assistants-vector-store', openaiAssistantsVectorStoreRouter)
-router.use('/openai-realtime', openaiRealtimeRouter)
 router.use('/prediction', predictionRouter)
 router.use('/prompts-list', promptListsRouter)
 router.use('/public-chatbotConfig', publicChatbotRouter)
 router.use('/public-chatflows', publicChatflowsRouter)
-router.use('/public-executions', publicExecutionsRouter)
 router.use('/stats', statsRouter)
-router.use('/tools', toolsRouter)
 router.use('/variables', variablesRouter)
 router.use('/vector', vectorRouter)
 router.use('/verify', verifyRouter)
@@ -126,13 +105,8 @@ router.use('/upsert-history', upsertHistoryRouter)
 router.use('/settings', settingsRouter)
 router.use('/pricing', pricingRouter)
 router.use('/nvidia-nim', nvidiaNimRouter)
-router.use('/executions', executionsRouter)
 router.use('/validation', validationRouter)
-router.use('/agentflowv2-generator', agentflowv2GeneratorRouter)
 router.use('/text-to-speech', textToSpeechRouter)
-router.use('/custom-mcp-servers', customMcpServersRouter)
-router.use('/mcp-server', mcpServerRouter)
-router.use('/mcp', mcpEndpointRouter)
 
 router.use('/auth', authRouter)
 router.use('/audit', IdentityManager.checkFeatureByPlan('feat:login-activity'), auditRouter)

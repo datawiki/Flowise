@@ -70,6 +70,9 @@ const blacklistForChatflowCanvas = {
     Memory: agentMemoryNodes
 }
 
+// Agent orchestration lives in n8n. The chatflow canvas is for retrieval only.
+const hiddenChatflowCategories = ['Agent Flows', 'Multi Agents', 'Sequential Agents', 'Agents', 'Tools', 'Tools (MCP)']
+
 const AddNodes = ({ nodesData, node, isAgentCanvas, isAgentflowv2, onFlowGenerated }) => {
     const theme = useTheme()
     const customization = useSelector((state) => state.customization)
@@ -222,7 +225,7 @@ const AddNodes = ({ nodesData, node, isAgentCanvas, isAgentflowv2, onFlowGenerat
             nodes.push(...addException())
             return scoreAndSortNodes(nodes, value)
         }
-        let nodes = nodesData.filter((nd) => nd.category !== 'Multi Agents' && nd.category !== 'Sequential Agents')
+        let nodes = nodesData.filter((nd) => !hiddenChatflowCategories.includes(nd.category))
 
         for (const category in blacklistForChatflowCanvas) {
             const nodeNames = blacklistForChatflowCanvas[category]
@@ -312,7 +315,7 @@ const AddNodes = ({ nodesData, node, isAgentCanvas, isAgentflowv2, onFlowGenerat
 
             const filteredResult = {}
             for (const category in result) {
-                if (category === 'Agent Flows' || category === 'Multi Agents' || category === 'Sequential Agents') {
+                if (hiddenChatflowCategories.includes(category)) {
                     continue
                 }
                 if (Object.keys(blacklistForChatflowCanvas).includes(category)) {

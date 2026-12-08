@@ -7,6 +7,53 @@ import { ICommonObject } from 'flowise-components'
 import logger from './utils/logger'
 import { appConfig } from './AppConfig'
 
+// Closed retrieval only. These nodes fetch, run code, query SQL, or write vectors off the Railway Postgres store.
+const REMOVED_NODE_DIRS = [
+    '/utilities/customfunction/',
+    '/utilities/ifelsefunction/',
+    '/documentloaders/customdocumentloader/',
+    '/chains/sqldatabasechain/',
+    '/chains/apichain/',
+    '/chains/graphcypherqachain/',
+    '/documentloaders/playwright/',
+    '/documentloaders/puppeteer/',
+    '/documentloaders/cheerio/',
+    '/documentloaders/firecrawl/',
+    '/documentloaders/spider/',
+    '/documentloaders/github/',
+    '/documentloaders/googledrive/',
+    '/documentloaders/s3file/',
+    '/documentloaders/s3directory/',
+    '/documentloaders/notion/',
+    '/documentloaders/searchapi/',
+    '/documentloaders/serpapi/',
+    '/documentloaders/bravesearchapi/',
+    '/documentloaders/api/',
+    '/documentloaders/airtable/',
+    '/documentloaders/apifywebsitecontentcrawler/',
+    '/documentloaders/confluence/',
+    '/documentloaders/figma/',
+    '/documentloaders/gitbook/',
+    '/documentloaders/googlesheets/',
+    '/documentloaders/jira/',
+    '/documentloaders/oxylabs/',
+    '/documentloaders/unstructured/',
+    '/chains/vectarachain/'
+]
+
+// Imported flows must not be able to name these, even if a compiled file is still on disk.
+const REMOVED_NODE_ROOTS = ['/agentflow/', '/sequentialagents/', '/tools/', '/agents/', '/multiagents/']
+
+const KEPT_VECTOR_STORES = ['/vectorstores/postgres/', '/vectorstores/documentstorevs/']
+
+const isRemovedNodeFile = (file: string): boolean => {
+    const normalized = file.replace(/\\/g, '/').toLowerCase()
+    if (REMOVED_NODE_DIRS.some((dir) => normalized.includes(dir))) return true
+    if (REMOVED_NODE_ROOTS.some((dir) => normalized.includes(dir))) return true
+    if (normalized.includes('/vectorstores/') && !KEPT_VECTOR_STORES.some((dir) => normalized.includes(dir))) return true
+    return false
+}
+
 export class NodesPool {
     componentNodes: IComponentNodes = {}
     componentCredentials: IComponentCredentials = {}
@@ -39,7 +86,7 @@ export class NodesPool {
         const nodeFiles = await this.getFiles(dir)
         await Promise.all(
             nodeFiles.map(async (file) => {
-                if (file.endsWith('.js')) {
+                if (file.endsWith('.js') && !isRemovedNodeFile(file)) {
                     try {
                         const nodeModule = await require(file)
 

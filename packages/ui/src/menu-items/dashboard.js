@@ -1,13 +1,10 @@
 // assets
 import {
     IconList,
-    IconUsersGroup,
     IconHierarchy,
     IconBuildingStore,
     IconKey,
-    IconTool,
     IconLock,
-    IconRobot,
     IconSettings,
     IconVariable,
     IconFiles,
@@ -22,20 +19,16 @@ import {
     IconUsers,
     IconLockCheck,
     IconFileDatabase,
-    IconShieldLock,
-    IconListCheck
+    IconShieldLock
 } from '@tabler/icons-react'
 
 // constant
 const icons = {
     IconHierarchy,
-    IconUsersGroup,
     IconBuildingStore,
     IconList,
     IconKey,
-    IconTool,
     IconLock,
-    IconRobot,
     IconSettings,
     IconVariable,
     IconFiles,
@@ -50,8 +43,7 @@ const icons = {
     IconUsers,
     IconLockCheck,
     IconFileDatabase,
-    IconShieldLock,
-    IconListCheck
+    IconShieldLock
 }
 
 // ==============================|| DASHBOARD MENU ITEMS ||============================== //
@@ -76,33 +68,6 @@ const dashboard = {
                     permission: 'chatflows:view'
                 },
                 {
-                    id: 'agentflows',
-                    title: 'Agentflows',
-                    type: 'item',
-                    url: '/agentflows',
-                    icon: icons.IconUsersGroup,
-                    breadcrumbs: true,
-                    permission: 'agentflows:view'
-                },
-                {
-                    id: 'executions',
-                    title: 'Executions',
-                    type: 'item',
-                    url: '/executions',
-                    icon: icons.IconListCheck,
-                    breadcrumbs: true,
-                    permission: 'executions:view'
-                },
-                {
-                    id: 'assistants',
-                    title: 'Assistants',
-                    type: 'item',
-                    url: '/assistants',
-                    icon: icons.IconRobot,
-                    breadcrumbs: true,
-                    permission: 'assistants:view'
-                },
-                {
                     id: 'marketplaces',
                     title: 'Marketplaces',
                     type: 'item',
@@ -110,15 +75,6 @@ const dashboard = {
                     icon: icons.IconBuildingStore,
                     breadcrumbs: true,
                     permission: 'templates:marketplace,templates:custom'
-                },
-                {
-                    id: 'tools',
-                    title: 'Tools',
-                    type: 'item',
-                    url: '/tools',
-                    icon: icons.IconTool,
-                    breadcrumbs: true,
-                    permission: 'tools:view'
                 },
                 {
                     id: 'credentials',

@@ -5,7 +5,6 @@ import { v4 as uuidv4 } from 'uuid'
 import { ApiKey } from '../../database/entities/ApiKey'
 import { Assistant } from '../../database/entities/Assistant'
 import { ChatFlow } from '../../database/entities/ChatFlow'
-import { Credential } from '../../database/entities/Credential'
 import { Dataset } from '../../database/entities/Dataset'
 import { DatasetRow } from '../../database/entities/DatasetRow'
 import { Evaluation } from '../../database/entities/Evaluation'
@@ -17,6 +16,7 @@ import { EvaluationStatus, IEvaluationResult } from '../../Interface'
 import { getAppVersion } from '../../utils'
 import { getRunningExpressApp } from '../../utils/getRunningExpressApp'
 import { stripProtectedFields } from '../../utils/stripProtectedFields'
+import credentialsService from '../credentials'
 import evaluatorsService from '../evaluator'
 import { calculateCost, formatCost } from './CostCalculator'
 import { runAdditionalEvaluators } from './EvaluatorRunner'
@@ -105,6 +105,7 @@ const createEvaluation = async (body: ICommonObject, baseURL: string, orgId: str
                 llm: body.llm,
                 model: body.model
             }
+            await credentialsService.assertCredentialInWorkspace(body.credentialId, workspaceId)
         }
         row.additionalConfig = JSON.stringify(additionalConfig)
         const newEvaluation = await appServer.AppDataSource.getRepository(Evaluation).save(row)
@@ -172,13 +173,6 @@ const createEvaluation = async (body: ICommonObject, baseURL: string, orgId: str
 
         // save the evaluation with status as pending
         const evalRunner = new EvaluationRunner(baseURL)
-        if (body.evaluationType === 'llm') {
-            const credential = await appServer.AppDataSource.getRepository(Credential).findOneBy({
-                id: body.credentialId
-            })
-
-            if (!credential) throw new Error(`Credential ${body.credentialId} not found`)
-        }
 
         let evalMetrics = { passCount: 0, failCount: 0, errorCount: 0 }
         evalRunner
@@ -360,6 +354,9 @@ const createEvaluation = async (body: ICommonObject, baseURL: string, orgId: str
 
         return getAllEvaluations(body.workspaceId)
     } catch (error) {
+        if (error instanceof InternalFlowiseError) {
+            throw error
+        }
         throw new InternalFlowiseError(
             StatusCodes.INTERNAL_SERVER_ERROR,
             `Error: EvalsService.createEvaluation - ${getErrorMessage(error)}`
